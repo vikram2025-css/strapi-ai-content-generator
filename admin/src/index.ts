@@ -2,6 +2,7 @@ import { getTranslation } from "./utils/getTranslation";
 import { PLUGIN_ID } from "./pluginId";
 import { Initializer } from "./components/Initializer";
 import { PluginIcon } from "./components/PluginIcon";
+import GenerateButton from "./components/GenerateButton";
 
 export default {
   register(app: any) {
@@ -10,12 +11,12 @@ export default {
       icon: PluginIcon,
       intlLabel: {
         id: `${PLUGIN_ID}.plugin.name`,
-        defaultMessage: PLUGIN_ID,
+        defaultMessage: "AI Content Generator",
       },
       Component: async () => {
-        const { App } = await import("./pages/App");
+        const { default: Settings } = await import("./pages/Settings");
 
-        return App;
+        return Settings;
       },
     });
 
@@ -24,6 +25,13 @@ export default {
       initializer: Initializer,
       isReady: false,
       name: PLUGIN_ID,
+      injectionZones: {
+        'editView': {
+          'links': {
+            Component: GenerateButton,
+          },
+        },
+      },
     });
   },
 
